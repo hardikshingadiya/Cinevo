@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isValidReview(data, movieId, uid) {
+      return data.movieId == movieId
+        && data.userId == uid
+        && data.authorName is string
+        && data.authorName.size() > 0
+        && data.authorName.size() <= 30
+        && data.verdict in [
+          'disaster',
+          'oneTimeWatch',
+          'good',
+          'best',
+          'masterpiece'
+        ]
+        && data.comment is string
+        && data.comment.size() > 0
+        && data.comment.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 2
+        && request.resource.data.username.size() <= 30;
+    }
+
+    match /users/{uid}/favorites/{movieId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.movieId == movieId
+        && request.resource.data.addedAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/reviews/{movieId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && isValidReview(request.resource.data, movieId, uid);
+    }
+
+    match /movies/{movieId}/reviews/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if isOwner(uid)
+        && isValidReview(request.resource.data, movieId, uid);
+      allow delete: if isOwner(uid);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
