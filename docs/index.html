@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinevo — Movie Discovery &amp; Review App</title>
+  <meta
+    name="description"
+    content="Cinevo is an offline-first Flutter movie discovery and review app built with Firebase, SQLite, OMDb, and Gemini."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Appbar / Upper Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span>Cinevo</span>
+      </div>
+
+      <a
+        href="https://github.com/hardikshingadiya/Cinevo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-repo"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+        <span>Cinevo Repo</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Centered Mobile Showcase Stage -->
+    <section class="showcase-stage">
+      <div class="container">
+        <div class="stage-header reveal is-visible">
+          <h1>Cinevo</h1>
+          <p class="stage-subtitle">
+            Offline-first movie discovery, verdict-based reviews, and AI search.
+          </p>
+
+          <!-- Large Theme Switch -->
+          <div class="theme-toggle" role="group" aria-label="Theme Switcher">
+            <div class="theme-toggle-thumb" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="theme-toggle-btn active"
+              data-set-theme="dark"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span>Dark Theme</span>
+            </button>
+            <button
+              type="button"
+              class="theme-toggle-btn"
+              data-set-theme="light"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <span>Light Theme</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Phone Centered with Large Animated Arrows -->
+        <div class="device-stage reveal is-visible">
+          <button
+            type="button"
+            id="prevScreenBtn"
+            class="stage-arrow stage-arrow-prev"
+            aria-label="Previous screen"
+          >
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="phone-frame" id="phoneFrame">
+            <div class="phone-screen">
+              <img
+                id="activeScreenImg"
+                src="https://raw.githubusercontent.com/hardikshingadiya/Cinevo/master/Images/Dark_1.jpg"
+                alt="Cinevo mobile screen"
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="nextScreenBtn"
+            class="stage-arrow stage-arrow-next"
+            aria-label="Next screen"
+          >
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="screen-caption reveal is-visible">
+          <span id="screenCounter" class="screen-counter">01 / 10</span>
+          <h2 id="screenTitle">Home &amp; Featured</h2>
+          <p id="screenDesc">
+            Featured movie carousel with live IMDb ratings, title search, and
+            one-tap favorite toggles.
+          </p>
+          <div id="screenDots" class="screen-dots" role="tablist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Description, Tech Stack with Logos & Features -->
+    <section class="details-section">
+      <div class="container">
+        <div class="overview-block reveal">
+          <h2>Built for Speed and Offline Reliability</h2>
+          <p>
+            Cinevo stores user favorites and reviews locally in SQLite first so
+            every action reflects immediately in the UI, then syncs pending
+            changes with Cloud Firestore whenever the device reconnects.
+          </p>
+        </div>
+
+        <div class="tech-grid reveal">
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14.31 2 4.1 12.21l3.15 3.15L20.61 2h-6.3zm0 9.63-5.4 5.4 5.4 5.4h6.3l-5.4-5.4 5.4-5.4h-6.3z"/>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>Flutter &amp; Dart</strong>
+              <span>Cross-platform UI</span>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4.5 17.5 7.4 3.6c.15-.7.95-.9 1.4-.3l2.9 4.5 3.4-5.8c.35-.6 1.25-.5 1.45.15l3.05 15.35L12 22l-7.5-4.5z"/>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>Firebase</strong>
+              <span>Auth &amp; Cloud Firestore</span>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>SQLite</strong>
+              <span>Offline persistence</span>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>GetX</strong>
+              <span>Reactive state</span>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"></path>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>Gemini AI</strong>
+              <span>Mood &amp; plot search</span>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"></path>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>OMDb API</strong>
+              <span>Movie metadata</span>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>Notifications</strong>
+              <span>Scheduled reminders</span>
+            </div>
+          </div>
+
+          <div class="tech-item">
+            <span class="tech-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </span>
+            <div class="tech-text">
+              <strong>Security Rules</strong>
+              <span>Per-user isolation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <h3>Offline-First Sync</h3>
+            <p>
+              Repository layer manages pending additions, removal tombstones,
+              and sign-in cloud merges without losing offline actions.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>5-Tier Verdict Reviews</h3>
+            <p>
+              Movies are rated from Disaster to Masterpiece with an Audience
+              Verdict breakdown bar and cross-device review restoration.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>AI Smart Search</h3>
+            <p>
+              Converts natural-language mood and storyline prompts into inferred
+              filter tags and real OMDb movie matches.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>Themes &amp; Local Alerts</h3>
+            <p>
+              Supports Dark, Light, and Cool palettes saved locally alongside
+              scheduled watchlist and discovery notifications.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Bar: Contact Details -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <h2>Hardik Shingadiya</h2>
+        <p>Cinevo Showcase</p>
+      </div>
+
+      <div class="social-links">
+        <a
+          href="https://github.com/hardikshingadiya"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/hardik-shingadiya-2625b3350/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          href="https://tryhackme.com/p/hardik71"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>TryHackMe</span>
+        </a>
+
+        <a
+          href="mailto:hardikshingadiya2005@gmail.com"
+          class="social-link"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Email</span>
+        </a>
+
+        <a
+          href="https://hardikshingadiya.github.io/unveil-chat-showcase/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>UnveilChat</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const RAW_BASE =
+      "https://raw.githubusercontent.com/hardikshingadiya/Cinevo/master/Images/";
+
+    const SCREENS = [
+      {
+        title: "Home & Featured",
+        desc: "Featured movie carousel with live IMDb ratings, title search, and one-tap favorite toggles.",
+        dark: "Dark_1.jpg",
+        light: "Light_1.jpg"
+      },
+      {
+        title: "Popular & Trending",
+        desc: "Curated horizontal movie rows alongside the Smart Search entry card.",
+        dark: "Dark_2.jpg",
+        light: "Light_2.jpg"
+      },
+      {
+        title: "Movie Details & Verdict",
+        desc: "Poster backdrop, IMDb metadata, genre tags, and a proportional Audience Verdict bar.",
+        dark: "Dark_3.jpg",
+        light: "Light_3.jpg"
+      },
+      {
+        title: "Community Reviews",
+        desc: "Public user reviews with verdict tags, review actions, and full movie credits.",
+        dark: "Dark_4.jpg",
+        light: "Light_4.jpg"
+      },
+      {
+        title: "Favorites",
+        desc: "Offline-first watchlist stored in SQLite and synced to Firestore.",
+        dark: "Dark_5.jpg",
+        light: "Light_5.jpg"
+      },
+      {
+        title: "Smart Search",
+        desc: "Genre chips and Gemini AI search for mood, storyline, or similar-movie prompts.",
+        dark: "Dark_6.jpg",
+        light: "Light_2.jpg"
+      },
+      {
+        title: "Write & Edit Review",
+        desc: "5-level verdict selector (Disaster to Masterpiece) with offline queuing.",
+        dark: "Dark_7.jpg",
+        light: "Light_6.jpg"
+      },
+      {
+        title: "Profile & Themes",
+        desc: "Account stats, persistent theme switcher, and personal review history.",
+        dark: "Dark_8.jpg",
+        light: "Light_7.jpg"
+      },
+      {
+        title: "Notifications",
+        desc: "Local reminder controls for weekend watchlist nudges and weekly discovery.",
+        dark: "Dark_9.jpg",
+        light: "Light_8.jpg"
+      },
+      {
+        title: "Sign In & Create Account",
+        desc: "Firebase Email/Password with permanent username registration and Google Sign-In.",
+        dark: "Dark_login.jpg",
+        light: "Light_account.jpg"
+      }
+    ];
+
+    let currentTheme = "dark";
+    let activeIndex = 0;
+
+    const root = document.documentElement;
+    const activeImg = document.getElementById("activeScreenImg");
+    const screenCounter = document.getElementById("screenCounter");
+    const screenTitle = document.getElementById("screenTitle");
+    const screenDesc = document.getElementById("screenDesc");
+    const dotsWrap = document.getElementById("screenDots");
+    const phoneFrame = document.getElementById("phoneFrame");
+
+    function imageUrl(file) {
+      return RAW_BASE + file;
+    }
+
+    function applyImageFallback(img, file) {
+      img.onerror = () => {
+        if (!img.dataset.fallbackTried) {
+          img.dataset.fallbackTried = "1";
+          img.src = "Images/" + file;
+        }
+      };
+    }
+
+    function renderDots() {
+      dotsWrap.innerHTML = "";
+      SCREENS.forEach((screen, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "screen-dot" + (idx === activeIndex ? " active" : "");
+        dot.setAttribute("aria-label", `Show ${screen.title}`);
+        dot.addEventListener("click", () => selectScreen(idx));
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function selectScreen(index) {
+      activeIndex = (index + SCREENS.length) % SCREENS.length;
+      const screen = SCREENS[activeIndex];
+      const file = currentTheme === "dark" ? screen.dark : screen.light;
+
+      activeImg.classList.add("is-switching");
+      delete activeImg.dataset.fallbackTried;
+      applyImageFallback(activeImg, file);
+      activeImg.src = imageUrl(file);
+      activeImg.alt = `${screen.title} (${currentTheme} theme)`;
+      activeImg.onload = () => activeImg.classList.remove("is-switching");
+
+      const padded = String(activeIndex + 1).padStart(2, "0");
+      screenCounter.textContent = `${padded} / ${SCREENS.length}`;
+      screenTitle.textContent = screen.title;
+      screenDesc.textContent = screen.desc;
+
+      Array.from(dotsWrap.children).forEach((el, i) => {
+        el.classList.toggle("active", i === activeIndex);
+      });
+    }
+
+    function setTheme(theme) {
+      currentTheme = theme;
+      root.setAttribute("data-theme", theme);
+
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.setTheme === theme);
+      });
+
+      selectScreen(activeIndex);
+    }
+
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
+    });
+
+    document
+      .getElementById("prevScreenBtn")
+      .addEventListener("click", () => selectScreen(activeIndex - 1));
+    document
+      .getElementById("nextScreenBtn")
+      .addEventListener("click", () => selectScreen(activeIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") selectScreen(activeIndex - 1);
+      if (e.key === "ArrowRight") selectScreen(activeIndex + 1);
+    });
+
+    // Touch swipe support on mobile
+    let touchStartX = 0;
+    phoneFrame.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    phoneFrame.addEventListener(
+      "touchend",
+      (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          selectScreen(diff < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    renderDots();
+    selectScreen(0);
+  </script>
+</body>
+</html>
